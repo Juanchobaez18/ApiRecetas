@@ -1,0 +1,6 @@
+sena\adso\dao\RecipeDAO.class
+sena\adso\util\DatabaseConnection.class
+sena\adso\util\LocalDateAdapter.class
+sena\adso\servlet\RecipeServlet.class
+sena\adso\model\RecipeRecord.class
+sena\adso\util\LocalDateTimeAdapter.class

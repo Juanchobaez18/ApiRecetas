@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "RecipeApi Java11 CRUD Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/RecipeApi"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar todas las recetas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=getAll"
+      }
+    },
+    {
+      "name": "Obtener por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=getById&id=1"
+      }
+    },
+    {
+      "name": "Buscar receta por nombre (interno)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=search&query=pollo"
+      }
+    },
+    {
+      "name": "TheMealDB - Buscar por nombre",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=getExternal&query=Arrabiata"
+      }
+    },
+    {
+      "name": "TheMealDB - Listar por categoría",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=getExternalByCategory&category=Chicken"
+      }
+    },
+    {
+      "name": "TheMealDB - Buscar por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Recipe?action=getExternalById&id=52772"
+      }
+    },
+    {
+      "name": "Crear receta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nombreReceta",
+              "value": "Arroz con pollo"
+            },
+            {
+              "key": "categoria",
+              "value": "Chicken"
+            },
+            {
+              "key": "area",
+              "value": "Colombian"
+            },
+            {
+              "key": "instrucciones",
+              "value": "Cocinar el pollo y mezclar con arroz."
+            },
+            {
+              "key": "ingredientes",
+              "value": "pollo,arroz,cebolla,ajo"
+            },
+            {
+              "key": "medidas",
+              "value": "500g,2 tazas,1,2"
+            },
+            {
+              "key": "imagenUrl",
+              "value": "https://example.com/img.jpg"
+            },
+            {
+              "key": "videoUrl",
+              "value": "https://youtube.com/watch?v=dQw4w9WgXcQ"
+            },
+            {
+              "key": "nombreCocinero",
+              "value": "Juan"
+            },
+            {
+              "key": "emailCocinero",
+              "value": "juan@example.com"
+            },
+            {
+              "key": "dificultad",
+              "value": "Media"
+            },
+            {
+              "key": "tiempoPreparacion",
+              "value": "45"
+            },
+            {
+              "key": "porciones",
+              "value": "4"
+            },
+            {
+              "key": "calificacion",
+              "value": "8"
+            },
+            {
+              "key": "notas",
+              "value": "Receta casera"
+            },
+            {
+              "key": "preparado",
+              "value": "true"
+            },
+            {
+              "key": "fechaPreparacion",
+              "value": "2025-11-14"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/Recipe?action=create"
+      }
+    },
+    {
+      "name": "Actualizar receta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nombreReceta",
+              "value": "Arroz con Pollo Editado"
+            },
+            {
+              "key": "calificacion",
+              "value": "9"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/Recipe?action=update&id=1"
+      }
+    },
+    {
+      "name": "Eliminar receta",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/Recipe?id=1"
+      }
+    }
+  ]
+}
